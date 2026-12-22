@@ -163,6 +163,11 @@ class MagikPromptPreview:
             metadata = None
             if not args.disable_metadata:
                 metadata = PngInfo()
+                # Hidden inputs arrive as single-element lists: the core
+                # executor wraps PROMPT / EXTRA_PNGINFO values in execution.py,
+                # and INPUT_IS_LIST dispatch passes them through unchanged.
+                prompt = _first(prompt, None)
+                extra_pnginfo = _first(extra_pnginfo, None)
                 if prompt is not None:
                     metadata.add_text("prompt", json.dumps(prompt))
                 for key, value in (extra_pnginfo or {}).items():
